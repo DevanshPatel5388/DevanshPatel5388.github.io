@@ -23,7 +23,7 @@ Open http://localhost:8000. Opening `index.html` by double-clicking won't work, 
 | `assets/css/tokens.css` | Colours, type, spacing, shadows and animation timing for both themes |
 | `assets/css/main.css` | Layout and components |
 | `assets/js/main.js` | Entry point; loads each project demo when it is near the screen |
-| `assets/js/network.js` | Animated network background and DP monogram |
+| `assets/js/network.js` | Animated network background and DP monogram; switches to still frames on slow devices |
 | `assets/js/ui.js` | Navigation, theme, motion switch, dialogs, reveals, cursor |
 | `assets/js/palette.js`, `skills.js` | Command palette and skill wires |
 | `assets/js/demo-*.js` | One simulation per project |
@@ -44,9 +44,10 @@ This runs ESLint, TypeScript type checks on the JavaScript, and HTML validation.
 
 1. In `index.html`, copy one `<article class="project">` and change its `id`, text and `data-detail` value.
 2. Copy its `<dialog>` near the end of the file. The id must be `detail-` plus the `data-detail` value.
-3. Pick a colour: add `.p-yourproject { --tone: var(--accent); }` in `main.css`.
-4. Optional demo: create `assets/js/demo-yourproject.js` that exports `start(el)`, add it to `DEMOS` in `main.js`, and put `data-demo="yourproject"` on the demo container. Leave the container out if there is no demo.
-5. Optional skill links: add a link with `data-project` to the `.readout` list, then add the same id to `data-projects` on the matching skills.
+3. In the dialog, fill in the status, the problem and the "How it fits together" steps.
+4. Pick a colour: add `.p-yourproject { --tone: var(--accent); }` in `main.css`.
+5. Optional demo: create `assets/js/demo-yourproject.js` that exports `start(el)`, add it to `DEMOS` in `main.js`, and put `data-demo="yourproject"` on the demo container. Leave the container out if there is no demo.
+6. Optional skill links: add a link with `data-project` to the `.readout` list, then add the same id to `data-projects` on the matching skills.
 
 The command palette picks up new projects by itself.
 
