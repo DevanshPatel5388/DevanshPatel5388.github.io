@@ -13,6 +13,7 @@ const DEMOS = {
   fireguard: () => import('./demo-fireguard.js'),
   gym: () => import('./demo-gym.js'),
   pipeline: () => import('./demo-pipeline.js'),
+  security: () => import('./demo-security.js'),
 };
 
 startUi();
