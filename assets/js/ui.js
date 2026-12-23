@@ -2,17 +2,20 @@
  * @file ui.js
  * @brief Page chrome: navigation, preferences, dialogs, reveals and small interactions.
  */
-import { $, $$, clamp, motionOn, save } from './util.js';
+import { $, $$, clamp, motionOn, pauseOffscreen, save, transition } from './util.js';
 
 const root = document.documentElement;
 const announce = (/** @type {string} */ text) => { $('#announce').textContent = text; };
 
+/** The theme last asked for. A transition applies it a moment later, so the page can lag behind. */
+let wanted = root.dataset.theme;
+
 /** @brief Switches theme, saves it and tells the other modules. */
 export function toggleTheme() {
-  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  const next = wanted = wanted === 'dark' ? 'light' : 'dark';
   const apply = () => { root.dataset.theme = next; syncTheme(); document.dispatchEvent(new Event('dp:theme')); };
   save('dp-theme', next);
-  if (motionOn() && document.startViewTransition) document.startViewTransition(apply); else apply();
+  transition(apply);
 }
 function syncTheme() {
   const dark = root.dataset.theme === 'dark';
@@ -30,7 +33,7 @@ export function toggleMotion() {
 }
 const syncMotion = () => $('#toggle-motion').setAttribute('aria-pressed', String(motionOn()));
 
-/** @brief Copies the email address, falling back to selecting nothing but a clear message. */
+/** @brief Copies the email address, or says clearly that copying was blocked. */
 export async function copyEmail() {
   const btn = $('#copy-email'), label = $('span', btn), email = btn.dataset.email;
   try {
@@ -62,6 +65,14 @@ function navigation() {
   menu.addEventListener('click', (/** @type {any} */ e) => e.target.closest('a') && setMenu(false));
   document.addEventListener('click', (/** @type {any} */ e) => { if (!nav.contains(e.target)) setMenu(false); });
   nav.addEventListener('keydown', (/** @type {KeyboardEvent} */ e) => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); btn.focus(); } });
+
+  // Browsers can drop a smooth jump when another one is still running (a double
+  // click, or quick clicks through the menu). Asking again on the next frame
+  // makes the last click win. The link itself still updates the address and focus.
+  document.addEventListener('click', (/** @type {any} */ e) => {
+    const hash = e.target.closest?.('a[href^="#"]')?.hash;
+    if (hash) requestAnimationFrame(() => $(hash)?.scrollIntoView());
+  });
 
   const placeMark = () => {
     const a = links[current];
@@ -118,7 +129,7 @@ function reveals() {
 
 /** @brief Counts the statistics up once. @param {HTMLElement} el The stats list. */
 function count(el) {
-  if (!motionOn()) return;
+  if (!motionOn() || !el.classList.contains('reveal')) return; // already on screen: don't reset it
   $$('[data-count]', el).forEach((n) => {
     const to = Number(n.dataset.count), start = performance.now();
     const step = (/** @type {number} */ now) => {
@@ -132,7 +143,7 @@ function count(el) {
 
 /** @brief Cycles the hero expertise words twice, then rests. */
 function rotor() {
-  const el = $('#rotor'), words = el.dataset.words.split('|'), rest = el.textContent;
+  const el = $('#rotor .now'), words = $('#rotor').dataset.words.split('|'), rest = el.textContent;
   let i = 0;
   const next = () => {
     if (!motionOn()) { el.textContent = rest; return; }
@@ -175,8 +186,9 @@ function pointer() {
   $$('[data-magnetic]').forEach((b) => {
     b.addEventListener('pointermove', (/** @type {PointerEvent} */ e) => {
       if (!motionOn()) return;
-      const r = b.getBoundingClientRect();
-      b.style.translate = `${(e.clientX - r.left - r.width / 2) * .14}px ${(e.clientY - r.top - r.height / 2) * .22}px`;
+      const r = b.getBoundingClientRect(), [ox = 0, oy = 0] = getComputedStyle(b).translate.split(' ').map((v) => parseFloat(v) || 0);
+      // Measure from the resting position, so the button doesn't chase its own movement.
+      b.style.translate = `${(e.clientX - r.left + ox - r.width / 2) * .14}px ${(e.clientY - r.top + oy - r.height / 2) * .22}px`;
     });
     b.addEventListener('pointerleave', () => { b.style.translate = ''; });
   });
@@ -203,5 +215,6 @@ export function startUi() {
   $$('dialog').forEach((d) => d.addEventListener('click', (/** @type {any} */ e) => {
     if (e.target === d || e.target.closest('[data-close]')) d.close();
   }));
+  pauseOffscreen($$('.fire-map, .flow, .sec-net, .doing, .hero'));
   navigation(); reveals(); rotor(); pointer();
 }

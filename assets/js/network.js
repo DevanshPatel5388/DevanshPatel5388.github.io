@@ -5,7 +5,8 @@
  * In the hero it is a labelled topology, between sections it rests in the page
  * margins, and in Contact the same nodes line up as the DP monogram. Drawing
  * stops when the tab is hidden, when a section hides the network, or when
- * motion is off (one still frame is drawn instead).
+ * motion is off (one still frame is drawn instead). Devices that can't keep up
+ * get the still version too.
  */
 import { $, $$, clamp, lerp, smooth, motionOn } from './util.js';
 
@@ -54,13 +55,17 @@ export function startNetwork() {
   const packets = LINKS.map((_, i) => ({ link: i, t: -i * .35, back: i % 2 === 1 }));
 
   let w = 0, h = 0, dpr = 1, alpha = 0, id = 0, last = 0, clock = 0, rgb = '125 190 255';
-  let mx = -1e4, my = -1e4;
+  let mx = -1e4, my = -1e4, lean = 0, slow = false, frames = 0, spent = 0;
   const sections = $$('[data-net]');
 
   function resize() {
     dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 2);
-    w = document.documentElement.clientWidth; h = innerHeight;
-    canvas.width = w * dpr; canvas.height = h * dpr;
+    // The canvas is sized with lvh in CSS, so a phone's address bar doesn't resize it.
+    const cw = canvas.clientWidth, ch = canvas.clientHeight, nw = Math.round(cw * dpr), nh = Math.round(ch * dpr);
+    w = cw; h = ch;
+    if (canvas.width === nw && canvas.height === nh) return;
+    canvas.width = nw; canvas.height = nh;
+    draw(0); // resizing clears the canvas, so redraw before the next paint
     wake();
   }
 
@@ -82,11 +87,14 @@ export function startNetwork() {
   /** @param {number} dt Moves and draws everything once. */
   function draw(dt) {
     clock += dt / 1000;
-    const goal = strength(), still = !motionOn();
+    const goal = strength(), still = !motionOn() || slow;
     alpha = still ? goal : lerp(alpha, goal, 1 - Math.exp(-dt / 160));
     const hr = heroStage.getBoundingClientRect(), cr = endStage.getBoundingClientRect();
-    const wh = smooth(1 - scrollY / (h * .75));
+    const wh = smooth((hr.bottom - h * .08) / Math.min(h * .55, hr.height));
     const wc = gather();
+    // The parallax eases towards the pointer, so nodes never jump when it enters or leaves.
+    lean = lerp(lean, still || mx < -1e3 ? 0 : clamp((mx - w / 2) / w, -.5, .5), 1 - Math.exp(-dt / 220));
+    const follow = 1 - Math.exp(-dt / 130);
     const box = fit(cr, 34 / 24, .92), calm = box.w / 1700;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
@@ -95,14 +103,14 @@ export function startNetwork() {
     for (const n of nodes) {
       const drift = still ? 0 : 1;
       const dx = Math.sin(clock * .5 + n.phase) * 5 * n.depth * drift, dy = Math.cos(clock * .42 + n.phase) * 5 * n.depth * drift;
-      const par = clamp((mx - w / 2) / w, -.5, .5) * 14 * n.depth * drift * (mx > -1e3 ? 1 : 0);
+      const par = lean * 14 * n.depth;
       let x = lerp(n.ax * w, hr.left + n.hx * hr.width, wh) + dx - par;
       let y = lerp(n.ay * h, hr.top + n.hy * hr.height, wh) + dy;
       x = lerp(x, box.x + n.letter.x * box.w + dx * calm, wc);
       y = lerp(y, box.y + n.letter.y * box.h + dy * calm, wc);
       const d = Math.hypot(x - mx, y - my), push = d < 130 && d > 0 ? (1 - d / 130) * 16 : 0;
-      n.px = lerp(n.px, push * (x - mx) / (d || 1), .12);
-      n.py = lerp(n.py, push * (y - my) / (d || 1), .12);
+      n.px = lerp(n.px, push * (x - mx) / (d || 1), follow);
+      n.py = lerp(n.py, push * (y - my) / (d || 1), follow);
       n.x = x + n.px; n.y = y + n.py;
     }
 
@@ -189,11 +197,22 @@ export function startNetwork() {
     wake();
   }
 
+  /** Switches to still frames when 24 frames in a row average under about 16 FPS. */
+  function watch(/** @type {number} */ gap) {
+    if (slow || gap <= 0 || gap > 600 || performance.now() < 1500) return;
+    frames++; spent += gap;
+    if (frames < 24) return;
+    slow = spent / frames > 60;
+    frames = spent = 0;
+    if (slow) document.documentElement.classList.add('lite');
+  }
+
   function tick(/** @type {number} */ now) {
     id = 0;
-    draw(Math.min(50, now - last)); last = now;
+    watch(now - last);
+    draw(Math.min(50, Math.max(0, now - last))); last = now;
     const idle = alpha < .01 && strength() === 0;
-    if (motionOn() && !document.hidden && !idle) id = requestAnimationFrame(tick);
+    if (motionOn() && !slow && !document.hidden && !idle) id = requestAnimationFrame(tick);
   }
   /** Restarts drawing if it is paused. With motion off this draws a single frame. */
   function wake() {

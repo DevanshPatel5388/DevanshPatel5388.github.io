@@ -21,6 +21,8 @@ const GATE = 4;
 /** @brief Starts the simulation. @param {HTMLElement} el The demo container. */
 export function start(el) {
   const flow = $('.flow', el), stages = $$('.stage', el), run = $('#pipe-run'), yes = $('#pipe-yes'), no = $('#pipe-no'), log = $('#pipe-log');
+  /** Marks the run button busy without disabling it, so keyboard focus isn't lost. */
+  const busy = (/** @type {boolean} */ on) => { run.setAttribute('aria-disabled', String(on)); if (on) run.textContent = 'Running'; };
   const say = (/** @type {string} */ s) => { log.textContent = s; };
 
   const show = (/** @type {number} */ i) => {
@@ -39,12 +41,18 @@ export function start(el) {
     if (from < to) { setTimeout(() => advance(from + 1, to), motionOn() ? 1150 : 700); return; }
     const gate = to === GATE;
     yes.hidden = no.hidden = !gate;
-    run.hidden = gate; run.disabled = false; run.textContent = 'Run it again';
-    if (gate) yes.focus({ preventScroll: true }); else run.focus({ preventScroll: true });
+    // Only move focus if the visitor is still here. They may have gone elsewhere meanwhile.
+    const here = document.activeElement === run;
+    run.hidden = gate; busy(false); run.textContent = 'Run it again';
+    if (gate && here) yes.focus({ preventScroll: true });
   };
 
-  run.addEventListener('click', () => { run.disabled = true; advance(0, GATE); });
-  yes.addEventListener('click', () => { yes.hidden = no.hidden = true; run.hidden = false; run.disabled = true; advance(GATE + 1, LOG.length - 1); });
+  run.addEventListener('click', () => { if (run.getAttribute('aria-disabled') === 'true') return; busy(true); advance(0, GATE); });
+  yes.addEventListener('click', () => {
+    yes.hidden = no.hidden = true; run.hidden = false; busy(true);
+    run.focus({ preventScroll: true });
+    advance(GATE + 1, LOG.length - 1);
+  });
   no.addEventListener('click', () => {
     yes.hidden = no.hidden = true; run.hidden = false; run.textContent = 'Run it again';
     stages[GATE].classList.remove('now'); stages[GATE].classList.add('stop');
