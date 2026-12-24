@@ -21,7 +21,7 @@ Open http://localhost:8000. Opening `index.html` by double-clicking won't work, 
 | `index.html` | All content. Edit text here. |
 | `assets/css/tokens.css` | Colours, type, spacing, shadows and animation timing for both themes |
 | `assets/css/main.css` | Layout and components |
-| `assets/js/main.js` | Entry point; loads each project demo when it is near the screen |
+| `assets/js/main.js` | Entry point; loads the project demos |
 | `assets/js/network.js` | Animated network background and DP monogram; switches to still frames on slow devices |
 | `assets/js/ui.js` | Navigation, theme, motion switch, dialogs, reveals, cursor |
 | `assets/js/palette.js`, `skills.js` | Command palette and skill wires |
