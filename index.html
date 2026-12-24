@@ -65,15 +65,18 @@
         <div class="hero-copy">
           <p class="place"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#pin"/></svg>Toronto, Ontario, Canada</p>
           <h1>Devansh Patel</h1>
+          <p class="role">IT Technician. Systems, cloud and AI automation.</p>
           <p class="headline"><span>I keep systems running.</span> <span>Then I build smarter ones.</span></p>
-          <p class="intro">I'm an IT Technician at CIMA+ with over two years of IT experience, finishing a Computer Engineering Technology diploma at Humber Polytechnic. I support 200+ people, run Microsoft 365 and Active Directory, and build AI, Android and embedded systems.</p>
-          <p class="rotor"><span>I also work in</span> <span class="rotor-word" id="rotor" data-words="AI automation|systems and infrastructure|networking and security|embedded systems|Android and web development"><span class="now">AI automation, infrastructure and embedded systems</span><span class="size" aria-hidden="true">AI automation, infrastructure and embedded systems</span></span></p>
+          <p class="intro">I support 200+ users at CIMA+, run Microsoft 365 and Active Directory, and build AI, Android and embedded systems.</p>
           <div class="actions">
-            <a class="btn primary" data-magnetic href="#projects">Explore my work<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow"/></svg></a>
-            <a class="btn" data-magnetic href="#contact">Get in touch</a>
-            <a class="icon-btn" href="https://github.com/DevanshPatel5388" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#github"/></svg></a>
-            <a class="icon-btn" href="https://linkedin.com/in/devansh-patel-b60803314" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#linkedin"/></svg></a>
+            <a class="btn primary" data-magnetic href="#projects">View projects<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow"/></svg></a>
+            <a class="btn" data-magnetic href="resume.html">Resume</a>
           </div>
+          <ul class="links-row" role="list" aria-label="Contact links">
+            <li><a href="https://github.com/DevanshPatel5388" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#github"/></svg>GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://linkedin.com/in/devansh-patel-b60803314" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#linkedin"/></svg>LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="mailto:p.devansh8405@gmail.com"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#mail"/></svg>Email</a></li>
+          </ul>
         </div>
         <div class="net-stage" id="stage-hero" aria-hidden="true"></div>
       </div>
@@ -155,10 +158,10 @@
         <div class="wrap project-grid">
           <div class="project-copy">
             <p class="project-meta">Capstone, team of four<span>May 2026 &ndash; Present</span></p>
-            <h3><img src="assets/img/fireguard.svg" width="32" height="36" alt="">FireGuard</h3>
-            <p>A wildfire monitoring app for Android, with live sensor data, maps, camera feeds and alerts.</p>
-            <p class="won"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#award"/></svg>Our team won the Humber capstone expo, December 2026</p>
-            <p>I built the optical and thermal camera screens, the PDF reports and the cloud simulators, and led the code audit.</p>
+            <h3><img src="assets/img/fireguard.svg" width="32" height="36" alt="" loading="lazy" decoding="async">FireGuard</h3>
+            <p>A wildfire monitoring app for Android.</p>
+            <dl class="case"><div><dt>Problem</dt><dd>People need early warning of changing conditions in the field, from wherever they are.</dd></div><div><dt>Approach</dt><dd>I built the optical and thermal camera screens, PDF reports and cloud simulators, and led the code audit.</dd></div><div><dt>Outcome</dt><dd><strong class="won"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#award"/></svg>Won the Humber capstone expo, December 2026</strong> The companion web app is live.</dd></div></dl>
+            <!-- [TODO: add real metric] FireGuard: Firebase bandwidth before and after lowering the stream rate. -->
             <ul class="stack" role="list" aria-label="Technologies"><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#android"/></svg>Android (Java)</li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#firebase"/></svg>Firebase</li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#camera"/></svg>CameraX</li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#map"/></svg>osmdroid</li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#python"/></svg>Python</li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#oracle"/></svg>Oracle Cloud</li></ul>
             <div class="actions"><button type="button" class="btn js-only" data-detail="fireguard">Project details</button><a class="text-link" href="https://devanshpatel5388.github.io/FireGuard-web/" target="_blank" rel="noopener">Web app<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#external"/></svg><span class="sr-only"> (opens in a new tab)</span></a><a class="text-link" href="https://github.com/DevanshPatel5388/FireGuard-web" target="_blank" rel="noopener">Code<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#external"/></svg><span class="sr-only"> (opens in a new tab)</span></a></div>
           </div>
@@ -184,10 +187,11 @@
           <div class="project-copy">
             <p class="project-meta">Raspberry Pi and edge AI<span>December 2025 &ndash; February 2026</span></p>
             <h3>Smart Gym System</h3>
-            <p>An AI fitness assistant on a Raspberry Pi. It finds your joints through a webcam, recognizes the exercise and counts your reps.</p>
-            <p>I built the system around the Pi, with the vision pipeline, voice control and a four-thread structure that keeps the video from stalling.</p>
+            <p>An AI fitness assistant on a Raspberry Pi.</p>
+            <dl class="case"><div><dt>Problem</dt><dd>Counting reps and checking movement without wearing a device.</dd></div><div><dt>Approach</dt><dd>Pose estimation on a Coral Edge TPU, joint-angle rep logic and Gemini voice control, split across four threads.</dd></div><div><dt>Outcome</dt><dd>A working build that counts bicep curls and squats in real time and shows reps on an LED matrix.</dd></div></dl>
+            <!-- [TODO: add real metric] Smart Gym: rep-count accuracy and camera frames per second. -->
             <ul class="stack" role="list" aria-label="Technologies"><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#raspberrypi"/></svg>Raspberry Pi</li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#python"/></svg>Python</li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#tpu"/></svg>Coral Edge TPU</li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#opencv"/></svg>OpenCV</li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#pose"/></svg>MoveNet</li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#gemini"/></svg>Gemini API</li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#led"/></svg>SenseHat</li></ul>
-            <div class="actions"><button type="button" class="btn js-only" data-detail="gym">Project details</button></div>
+            <div class="actions"><button type="button" class="btn js-only" data-detail="gym">Project details</button><span class="note">No public repository yet</span></div>
           </div>
           <div class="demo gym-demo" data-demo="gym" role="group" aria-label="Smart Gym simulation">
             <div class="gym-view" data-tilt>
@@ -220,9 +224,10 @@
               <h3>AI Job Application Pipeline</h3>
             </div>
             <div>
-              <p>Scheduled AI agents that run twice a day: they search, score, tailor, apply, track and report. I designed the workflow, connected the job boards and Gmail, and set the rules that keep a person in charge.</p>
-              <ul class="stack" role="list" aria-label="Technologies"><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#claude"/></svg>Claude AI agents</li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#mcp"/></svg>MCP</li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#browser"/></svg>Browser automation</li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#gmail"/></svg>Gmail</li></ul>
-              <div class="actions"><button type="button" class="btn js-only" data-detail="pipeline">Project details</button></div>
+              <dl class="case"><div><dt>Problem</dt><dd>Job searching repeats the same steps, but nothing should go out unchecked.</dd></div><div><dt>Approach</dt><dd>AI agents search, score, tailor, apply and track, connected to job boards and Gmail through MCP.</dd></div><div><dt>Outcome</dt><dd>Runs twice a day on a schedule. No email leaves without a person's approval.</dd></div></dl>
+            <!-- [TODO: add real metric] Pipeline: jobs reviewed or hours saved per week. -->
+            <ul class="stack" role="list" aria-label="Technologies"><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#claude"/></svg>Claude AI agents</li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#mcp"/></svg>MCP</li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#browser"/></svg>Browser automation</li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#gmail"/></svg>Gmail</li></ul>
+              <div class="actions"><button type="button" class="btn js-only" data-detail="pipeline">Project details</button><span class="note">No public repository yet</span></div>
             </div>
           </div>
           <div class="demo pipe-demo" data-demo="pipeline" role="group" aria-label="Pipeline simulation">
@@ -240,10 +245,10 @@
           <div class="project-copy">
             <p class="project-meta">Academic labs<span>Humber Polytechnic coursework</span></p>
             <h3>Cybersecurity Labs</h3>
-            <p>Hands-on security exercises in isolated lab networks: scan, analyze traffic, rank what you find and learn how to defend it.</p>
-            <p>I ran Nessus vulnerability scans and reviewed findings by severity, worked with Wireshark, Kali Linux and Metasploit, and studied how malware and keyloggers behave. This is coursework, not professional security operations experience.</p>
+            <p>Hands-on security exercises in isolated lab networks.</p>
+            <dl class="case"><div><dt>Problem</dt><dd>Learning how weaknesses are found and ranked, so the worst are fixed first.</dd></div><div><dt>Approach</dt><dd>Nessus scans, Wireshark traffic analysis, and Metasploit and NetCat exercises in Kali Linux.</dd></div><div><dt>Outcome</dt><dd>Findings reviewed by severity. This is coursework, not professional security operations experience.</dd></div></dl>
             <ul class="stack" role="list" aria-label="Technologies"><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#shield"/></svg>Nessus</li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#wireshark"/></svg>Wireshark</li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#powershell"/></svg>Kali Linux</li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#target"/></svg>Metasploit</li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#plug"/></svg>NetCat</li></ul>
-            <div class="actions"><button type="button" class="btn js-only" data-detail="security">Lab details</button></div>
+            <div class="actions"><button type="button" class="btn js-only" data-detail="security">Lab details</button><span class="note">Coursework, not published</span></div>
           </div>
           <div class="demo sec-demo" data-demo="security" role="group" aria-label="Cybersecurity lab simulation">
             <div class="sec-top"><span id="sec-state">Sample scan complete: 9 findings</span><button type="button" class="mini js-only" id="sec-run">Run the scan again</button></div>
@@ -270,36 +275,58 @@
     <section class="skills" id="skills" data-net="0">
       <div class="wrap">
         <h2>Skills</h2>
-        <p class="lead">Pick any skill to see where I've used it and which project it connects to.</p>
-        <div class="tabs js-only" role="group" aria-label="Filter skills"><button type="button" class="tab" data-filter="all" aria-pressed="true">All</button><button type="button" class="tab" data-filter="support" aria-pressed="false">IT Support &amp; ITSM</button><button type="button" class="tab" data-filter="systems" aria-pressed="false">Systems &amp; Cloud</button><button type="button" class="tab" data-filter="network" aria-pressed="false">Networking &amp; Security</button><button type="button" class="tab" data-filter="software" aria-pressed="false">Software Development</button><button type="button" class="tab" data-filter="embedded" aria-pressed="false">Embedded Systems</button><button type="button" class="tab" data-filter="ai" aria-pressed="false">AI &amp; Automation</button></div>
+        <p class="lead">Pick a skill to see where I've used it.</p>
+        <div class="tabs js-only" role="group" aria-label="Filter skills"><button type="button" class="tab" data-filter="all" aria-pressed="true">All</button><button type="button" class="tab" data-filter="languages" aria-pressed="false">Languages</button><button type="button" class="tab" data-filter="frameworks" aria-pressed="false">Frameworks &amp; Tools</button><button type="button" class="tab" data-filter="cloud" aria-pressed="false">Cloud &amp; Databases</button><button type="button" class="tab" data-filter="support" aria-pressed="false">Systems &amp; Support</button><button type="button" class="tab" data-filter="network" aria-pressed="false">Networking &amp; Security</button><button type="button" class="tab" data-filter="embedded" aria-pressed="false">Embedded &amp; Computer Vision</button></div>
         <div class="skills-grid">
           <svg class="wires" aria-hidden="true"></svg>
           <div class="skill-groups">
-        <section class="skill-group" data-group="support" aria-labelledby="g-support">
-          <h3 id="g-support">IT Support &amp; ITSM</h3>
+        <section class="skill-group" data-group="languages" aria-labelledby="g-languages">
+          <h3 id="g-languages">Languages</h3>
           <ul class="chips" role="list">
+            <li><button type="button" class="chip" data-projects="fireguard gym" data-note="Simulators for FireGuard, computer vision and voice control for the Smart Gym System."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#python"/></svg>Python</button></li>
+            <li><button type="button" class="chip" data-projects="" data-note="Basics, for task automation."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#powershell"/></svg>PowerShell</button></li>
+            <li><button type="button" class="chip" data-projects="" data-note="Systems programming coursework: sockets and IPC."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#c"/></svg>C</button></li>
+            <li><button type="button" class="chip" data-projects="fireguard" data-note="The FireGuard Android app."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#java"/></svg>Java</button></li>
+            <li><button type="button" class="chip" data-projects="fireguard" data-note="The FireGuard companion web app."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#ts"/></svg>JavaScript / TypeScript</button></li>
+          </ul>
+        </section>
+        <section class="skill-group" data-group="frameworks" aria-labelledby="g-frameworks">
+          <h3 id="g-frameworks">Frameworks &amp; Tools</h3>
+          <ul class="chips" role="list">
+            <li><button type="button" class="chip" data-projects="fireguard" data-note="FireGuard, with Material 3, CameraX and osmdroid maps."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#android"/></svg>Android</button></li>
+            <li><button type="button" class="chip" data-projects="fireguard" data-note="The FireGuard companion web app."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#react"/></svg>React</button></li>
+            <li><button type="button" class="chip" data-projects="" data-note="Server-side JavaScript with Express."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#node"/></svg>Node.js</button></li>
+            <li><button type="button" class="chip" data-projects="fireguard" data-note="Version control, with FireGuard fixes made commit by commit."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#github"/></svg>Git &amp; GitHub</button></li>
+            <li><button type="button" class="chip" data-projects="pipeline" data-note="Connect the job pipeline to job boards and Gmail."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#mcp"/></svg>MCP agents</button></li>
+            <li><button type="button" class="chip" data-projects="pipeline" data-note="Works with job sites inside the pipeline."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#browser"/></svg>Browser automation</button></li>
+          </ul>
+        </section>
+        <section class="skill-group" data-group="cloud" aria-labelledby="g-cloud">
+          <h3 id="g-cloud">Cloud &amp; Databases</h3>
+          <ul class="chips" role="list">
+            <li><button type="button" class="chip" data-projects="" data-note="Microsoft cloud platform and directory services."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#azure"/></svg>Azure</button></li>
+            <li><button type="button" class="chip" data-projects="fireguard" data-note="Hosts FireGuard&#x27;s sensor and camera simulators."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#oracle"/></svg>Oracle Cloud</button></li>
+            <li><button type="button" class="chip" data-projects="" data-note="Foundational knowledge."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#layers"/></svg>AWS fundamentals</button></li>
+            <li><button type="button" class="chip" data-projects="fireguard" data-note="Authentication and Realtime Database in FireGuard."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#firebase"/></svg>Firebase</button></li>
+            <li><button type="button" class="chip" data-projects="" data-note="Oracle and SQLite databases."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#sql"/></svg>SQL</button></li>
+          </ul>
+        </section>
+        <section class="skill-group" data-group="support" aria-labelledby="g-support">
+          <h3 id="g-support">Systems &amp; Support</h3>
+          <ul class="chips" role="list">
+            <li><button type="button" class="chip" data-projects="" data-note="Tenant administration, licensing and groups at CIMA+."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#m365"/></svg>Microsoft 365</button></li>
+            <li><button type="button" class="chip" data-projects="" data-note="User lifecycle administration at CIMA+."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#directory"/></svg>Active Directory</button></li>
+            <li><button type="button" class="chip" data-projects="" data-note="Cloud identity and access, formerly Azure AD."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#lock"/></svg>Microsoft Entra ID</button></li>
+            <li><button type="button" class="chip" data-projects="" data-note="Administration within Microsoft 365."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#folder"/></svg>SharePoint &amp; OneDrive</button></li>
+            <li><button type="button" class="chip" data-projects="" data-note="Imaging and patching for 50+ lab devices at Humber."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#sccm"/></svg>SCCM</button></li>
+            <li><button type="button" class="chip" data-projects="" data-note="Managing mobile endpoints."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#remote"/></svg>Mobile Device Management</button></li>
             <li><button type="button" class="chip" data-projects="" data-note="User and workstation support at CIMA+ and Humber."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#windows"/></svg>Windows 10/11</button></li>
+            <li><button type="button" class="chip" data-projects="fireguard gym" data-note="Ubuntu services for FireGuard, Raspberry Pi for the Smart Gym System, and CentOS in coursework."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#linux"/></svg>Linux</button></li>
+            <li><button type="button" class="chip" data-projects="" data-note="Virtual machines."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#layers"/></svg>VMware</button></li>
             <li><button type="button" class="chip" data-projects="" data-note="RDP and ScreenConnect sessions at CIMA+."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#remote"/></svg>Remote support</button></li>
             <li><button type="button" class="chip" data-projects="" data-note="Ticket documentation and incident tracking at CIMA+."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#ticket"/></svg>ServiceDesk Plus</button></li>
             <li><button type="button" class="chip" data-projects="" data-note="Certified."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#atlassian"/></svg>Atlassian ITSM</button></li>
             <li><button type="button" class="chip" data-projects="" data-note="Equipment rotation and decommissioning at CIMA+."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#assets"/></svg>Asset management</button></li>
-          </ul>
-        </section>
-        <section class="skill-group" data-group="systems" aria-labelledby="g-systems">
-          <h3 id="g-systems">Systems &amp; Cloud</h3>
-          <ul class="chips" role="list">
-            <li><button type="button" class="chip" data-projects="" data-note="User lifecycle administration at CIMA+."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#directory"/></svg>Active Directory</button></li>
-            <li><button type="button" class="chip" data-projects="" data-note="Cloud identity and access, formerly Azure AD."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#lock"/></svg>Microsoft Entra ID</button></li>
-            <li><button type="button" class="chip" data-projects="" data-note="Tenant administration, licensing and groups at CIMA+."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#m365"/></svg>Microsoft 365</button></li>
-            <li><button type="button" class="chip" data-projects="" data-note="Administration within Microsoft 365."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#folder"/></svg>SharePoint &amp; OneDrive</button></li>
-            <li><button type="button" class="chip" data-projects="" data-note="Imaging and patching for 50+ lab devices at Humber."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#sccm"/></svg>SCCM</button></li>
-            <li><button type="button" class="chip" data-projects="" data-note="Managing mobile endpoints."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#remote"/></svg>Mobile Device Management</button></li>
-            <li><button type="button" class="chip" data-projects="" data-note="Microsoft cloud platform and directory services."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#azure"/></svg>Azure</button></li>
-            <li><button type="button" class="chip" data-projects="" data-note="Virtual machines."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#layers"/></svg>VMware</button></li>
-            <li><button type="button" class="chip" data-projects="fireguard gym" data-note="Ubuntu services for FireGuard, Raspberry Pi for the Smart Gym System, and CentOS in coursework."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#linux"/></svg>Linux</button></li>
-            <li><button type="button" class="chip" data-projects="fireguard" data-note="Hosts FireGuard&#x27;s sensor and camera simulators."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#oracle"/></svg>Oracle Cloud</button></li>
-            <li><button type="button" class="chip" data-projects="" data-note="Foundational knowledge."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#layers"/></svg>AWS fundamentals</button></li>
-            <li><button type="button" class="chip" data-projects="fireguard" data-note="Authentication and Realtime Database in FireGuard."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#firebase"/></svg>Firebase</button></li>
           </ul>
         </section>
         <section class="skill-group" data-group="network" aria-labelledby="g-network">
@@ -317,23 +344,8 @@
             <li><button type="button" class="chip" data-projects="security" data-note="Used alongside Metasploit in controlled labs."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#plug"/></svg>NetCat</button></li>
           </ul>
         </section>
-        <section class="skill-group" data-group="software" aria-labelledby="g-software">
-          <h3 id="g-software">Software Development</h3>
-          <ul class="chips" role="list">
-            <li><button type="button" class="chip" data-projects="fireguard gym" data-note="Simulators for FireGuard, computer vision and voice control for the Smart Gym System."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#python"/></svg>Python</button></li>
-            <li><button type="button" class="chip" data-projects="" data-note="Basics, for task automation."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#powershell"/></svg>PowerShell</button></li>
-            <li><button type="button" class="chip" data-projects="" data-note="Systems programming coursework: sockets and IPC."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#c"/></svg>C</button></li>
-            <li><button type="button" class="chip" data-projects="fireguard" data-note="The FireGuard Android app."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#java"/></svg>Java</button></li>
-            <li><button type="button" class="chip" data-projects="fireguard" data-note="The FireGuard companion web app."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#ts"/></svg>JavaScript / TypeScript</button></li>
-            <li><button type="button" class="chip" data-projects="" data-note="Oracle and SQLite databases."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#sql"/></svg>SQL</button></li>
-            <li><button type="button" class="chip" data-projects="fireguard" data-note="Version control, with FireGuard fixes made commit by commit."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#github"/></svg>Git &amp; GitHub</button></li>
-            <li><button type="button" class="chip" data-projects="fireguard" data-note="The FireGuard companion web app."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#react"/></svg>React</button></li>
-            <li><button type="button" class="chip" data-projects="" data-note="Server-side JavaScript with Express."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#node"/></svg>Node.js</button></li>
-            <li><button type="button" class="chip" data-projects="fireguard" data-note="FireGuard, with Material 3, CameraX and osmdroid maps."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#android"/></svg>Android</button></li>
-          </ul>
-        </section>
         <section class="skill-group" data-group="embedded" aria-labelledby="g-embedded">
-          <h3 id="g-embedded">Embedded Systems</h3>
+          <h3 id="g-embedded">Embedded &amp; Computer Vision</h3>
           <ul class="chips" role="list">
             <li><button type="button" class="chip" data-projects="gym" data-note="Runs the Smart Gym System."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#raspberrypi"/></svg>Raspberry Pi</button></li>
             <li><button type="button" class="chip" data-projects="" data-note="Microcontroller work in the embedded systems program."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#rtos"/></svg>RP2040</button></li>
@@ -341,17 +353,10 @@
             <li><button type="button" class="chip" data-projects="" data-note="Embedded Systems and RTOS coursework."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#rtos"/></svg>FreeRTOS</button></li>
             <li><button type="button" class="chip" data-projects="" data-note="PCB design, including a Raspberry Pi HAT."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#kicad"/></svg>KiCad</button></li>
             <li><button type="button" class="chip" data-projects="gym" data-note="Shows reps and sensor readings on its LED matrix."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#led"/></svg>SenseHat</button></li>
-          </ul>
-        </section>
-        <section class="skill-group" data-group="ai" aria-labelledby="g-ai">
-          <h3 id="g-ai">AI &amp; Automation</h3>
-          <ul class="chips" role="list">
             <li><button type="button" class="chip" data-projects="gym" data-note="Computer vision in the Smart Gym System."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#opencv"/></svg>OpenCV</button></li>
             <li><button type="button" class="chip" data-projects="gym" data-note="Pose estimation in the Smart Gym System."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#pose"/></svg>MoveNet</button></li>
             <li><button type="button" class="chip" data-projects="gym" data-note="Accelerates pose estimation on the Raspberry Pi."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#tpu"/></svg>Coral Edge TPU</button></li>
             <li><button type="button" class="chip" data-projects="gym" data-note="Turns spoken commands into intents."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#gemini"/></svg>Gemini API</button></li>
-            <li><button type="button" class="chip" data-projects="pipeline" data-note="Connect the job pipeline to job boards and Gmail."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#mcp"/></svg>MCP agents</button></li>
-            <li><button type="button" class="chip" data-projects="pipeline" data-note="Works with job sites inside the pipeline."><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#browser"/></svg>Browser automation</button></li>
           </ul>
         </section>
           </div>
@@ -390,6 +395,7 @@
           <p class="mail"><a href="mailto:p.devansh8405@gmail.com">p.devansh8405@gmail.com</a></p>
           <div class="actions">
             <button type="button" class="btn primary js-only" data-magnetic id="copy-email" data-email="p.devansh8405@gmail.com"><svg class="icon copy-i" aria-hidden="true"><use href="assets/img/icons.svg#copy"/></svg><svg class="icon check-i" aria-hidden="true"><use href="assets/img/icons.svg#check"/></svg><span>Copy email</span></button>
+            <a class="btn" data-magnetic href="resume.html">Resume</a>
             <a class="btn" data-magnetic href="https://linkedin.com/in/devansh-patel-b60803314" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#linkedin"/></svg>LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
             <a class="btn" data-magnetic href="https://github.com/DevanshPatel5388" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#github"/></svg>GitHub<span class="sr-only"> (opens in a new tab)</span></a>
           </div>

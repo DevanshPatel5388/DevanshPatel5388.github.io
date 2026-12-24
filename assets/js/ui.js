@@ -141,24 +141,6 @@ function count(el) {
   });
 }
 
-/** @brief Cycles the hero expertise words twice, then rests. */
-function rotor() {
-  const el = $('#rotor .now'), words = $('#rotor').dataset.words.split('|'), rest = el.textContent;
-  let i = 0;
-  const next = () => {
-    if (!motionOn()) { el.textContent = rest; return; }
-    if (document.hidden || scrollY > innerHeight) { setTimeout(next, 1500); return; }
-    el.classList.add('out');
-    setTimeout(() => {
-      el.textContent = i < words.length * 2 ? words[i % words.length] : rest;
-      el.classList.remove('out');
-      if (i++ < words.length * 2) setTimeout(next, 2300);
-    }, 250);
-  };
-  setTimeout(next, 2200);
-  document.addEventListener('dp:motion', () => { if (!motionOn()) { el.textContent = rest; el.classList.remove('out'); } });
-}
-
 /** @brief Pointer extras for a mouse only: cursor ring, magnetic buttons and demo tilt. */
 function pointer() {
   const weak = (navigator.hardwareConcurrency || 8) <= 2;
@@ -216,5 +198,5 @@ export function startUi() {
     if (e.target === d || e.target.closest('[data-close]')) d.close();
   }));
   pauseOffscreen($$('.fire-map, .flow, .sec-net, .doing, .hero'));
-  navigation(); reveals(); rotor(); pointer();
+  navigation(); reveals(); pointer();
 }

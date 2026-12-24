@@ -13,10 +13,11 @@ function commands() {
     $(hash).scrollIntoView({ behavior: motionOn() ? 'smooth' : 'auto' });
     history.replaceState(null, '', hash);
   };
-  const open = (/** @type {string} */ name) => () => $(`.hero a[aria-label^="${name}"]`).click();
+  const open = (/** @type {string} */ name) => () => $$('.links-row a').find((a) => a.textContent.startsWith(name)).click();
   return [
     ...$$('#menu a').map((a) => ({ name: a.textContent, kind: 'Section', icon: ICONS[a.hash] || 'arrow', run: go(a.hash) })),
     ...$$('[data-detail]').map((b) => ({ name: $('h3', b.closest('.project')).textContent, kind: 'Project', icon: 'folder', run: () => openDetail(b.dataset.detail) })),
+    { name: 'Resume', kind: 'Page', icon: 'briefcase', run: () => { location.href = 'resume.html'; } },
     { name: 'GitHub', kind: 'Link', icon: 'github', run: open('GitHub') },
     { name: 'LinkedIn', kind: 'Link', icon: 'linkedin', run: open('LinkedIn') },
     { name: 'Copy email address', kind: 'Action', icon: 'copy', run: copyEmail },
