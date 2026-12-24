@@ -170,6 +170,7 @@ li::marker { color: var(--accent-2); }
 .project-meta span { margin-left: .75rem; color: var(--muted); font-weight: 400; }
 .project-copy h3 ~ p, .project-copy.wide p { margin-top: var(--s-3); color: var(--muted); }
 .project-copy h3 + p { color: var(--text); font-size: var(--t-lg); line-height: 1.5; }
+.project-copy .won { display: flex; align-items: center; gap: .55rem; color: var(--warn); font-weight: 500; }
 .project-copy.wide { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4) var(--s-6); }
 .project-copy.wide .project-meta { color: var(--link); margin-top: 0; }
 .project-copy.wide .project-meta span { color: var(--muted); }
