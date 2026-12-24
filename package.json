@@ -1,0 +1,19 @@
+{
+  "name": "devanshpatel5388.github.io",
+  "private": true,
+  "description": "Portfolio of Devansh Patel. Static site, no build step and no runtime dependencies.",
+  "type": "module",
+  "scripts": {
+    "check": "npm run lint && npm run types && npm run html",
+    "lint": "eslint assets/js",
+    "types": "tsc",
+    "html": "html-validate index.html 404.html"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "html-validate": "11.30.0",
+    "typescript": "7.1.2"
+  }
+}
