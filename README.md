@@ -9,7 +9,6 @@ A static site in plain HTML, CSS and JavaScript modules. There is no build step 
 ```powershell
 git clone https://github.com/DevanshPatel5388/DevanshPatel5388.github.io.git
 cd DevanshPatel5388.github.io
-git switch feature/premium-portfolio-redesign
 py -m http.server 8000
 ```
 
@@ -61,9 +60,11 @@ The command palette picks up new projects by itself.
 
 GitHub Pages publishes the root of `main`.
 
+Work on a branch, then merge it:
+
 ```powershell
 git switch main
-git merge --no-ff feature/premium-portfolio-redesign
+git merge --no-ff your-branch
 git push
 ```
 
