@@ -7,7 +7,7 @@
     "check": "npm run lint && npm run types && npm run html",
     "lint": "eslint assets/js",
     "types": "tsc",
-    "html": "html-validate index.html 404.html"
+    "html": "html-validate index.html resume.html 404.html"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
