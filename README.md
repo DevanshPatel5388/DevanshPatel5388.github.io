@@ -19,6 +19,8 @@ Open http://localhost:8000. Opening `index.html` by double-clicking won't work, 
 | Path | What it holds |
 | --- | --- |
 | `index.html` | All content. Edit text here. |
+| `resume.html`, `assets/css/resume.css` | Public resume page, without a phone number |
+| `assets/Devansh-Patel-Resume.pdf` | PDF of that page. After editing it, print the page to PDF and replace this file |
 | `assets/css/tokens.css` | Colours, type, spacing, shadows and animation timing for both themes |
 | `assets/css/main.css` | Layout and components |
 | `assets/js/main.js` | Entry point; loads the project demos |
@@ -41,7 +43,7 @@ This runs ESLint, TypeScript type checks on the JavaScript, and HTML validation.
 
 ## Add a project
 
-1. In `index.html`, copy one `<article class="project">` and change its `id`, text and `data-detail` value.
+1. In `index.html`, copy one `<article class="project">` and change its `id`, `data-detail` value and the Problem, Approach and Outcome rows.
 2. Copy its `<dialog>` near the end of the file. The id must be `detail-` plus the `data-detail` value.
 3. In the dialog, fill in the status, the problem and the "How it fits together" steps.
 4. Pick a colour: add `.p-yourproject { --tone: var(--accent); }` in `main.css`.
